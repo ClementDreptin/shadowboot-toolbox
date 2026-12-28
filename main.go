@@ -136,7 +136,6 @@ func build() error {
 		{"SB", &sb, patchesDir + "/src/2BL/10375/sb_shadowboot.S"},
 		{"SD", &sd, patchesDir + "/src/4BL/12611/sd_shadowboot.S"},
 		{"HV and kernel", &hvKernel, patchesDir + "/src/KHV/17559/khv_17559_shadowboot.S"},
-		{"Settings fix", &hvKernel, "patches/settings_hdd_fix.S"},
 	} {
 		patches, err := buildPatches(target.source)
 		if err != nil {

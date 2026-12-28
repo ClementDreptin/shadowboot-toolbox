@@ -33,8 +33,6 @@
 
 The shadowboot image keeps its settings in `HDD:\Filesystems\17559\Mobile?.dat`, the dev OS keeps its own in flash. If they get corrupted (480p instead of 1080p for example), delete these files and the settings will be read from flash again.
 
-`patches\settings_hdd_fix.S` changes one instruction of a patch from `xbox360_xebuild_patches`. After updating the submodule, check that its address is still right. If upstream has fixed the bug, remove this patch.
-
 ## Tested images
 
 Building again from the same commit gives the same image.
@@ -43,7 +41,7 @@ Building again from the same commit gives the same image.
 | - | - | - | - |
 | 2026-12-28 | `6791c74` | `166B9A2A95A943B23E8D2C500E875426E5EA25AF538FC80F16CA5ABBF2936AFC` | Reaches the dashboard, DashLaunch loads, retail XEXs start. Compressed with the LZX DLLs from Xbox-360-Crypto, before the switch to lzx-go. |
 | 2026-12-28 | `6791c74` | `D00493B015ECFADCCAB102B9A371779B437733055A3CED1B349C4057490C285D` | First image compressed with lzx-go. Reaches the dashboard, but `MobileB.dat` gets corrupted on the second boot, like with the previous image. |
-| 2026-12-28 | `6791c74` | `07DC25179717D1818B4906791A7BDADA7B58BB5703ECE0843922A12B740939D7` | Adds `patches\settings_hdd_fix.S`. Settings are kept after several boots and `MobileB.dat` isn't corrupted. DashLaunch loads, unsigned retail XEXs start. |
+| 2026-12-28 | `6791c74` | `07DC25179717D1818B4906791A7BDADA7B58BB5703ECE0843922A12B740939D7` | Adds a fix for `settings_hdd.S`, which is part of `xbox360_xebuild_patches` since `68b5303` and gives the same image. Settings are kept after several boots and `MobileB.dat` isn't corrupted. DashLaunch loads, unsigned retail XEXs start. |
 
 ## License
 
