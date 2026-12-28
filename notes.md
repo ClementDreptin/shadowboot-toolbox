@@ -15,8 +15,8 @@
   | `bootloaders\SB_10375.bin` | XeBuild, from J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
   | `bootloaders\sc_17489.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
   | `bootloaders\SD_12611.bin` | XeBuild, from J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `kernel\hv_17559.bin` | First 0x40000 bytes of the output of xenon-bltool, from `ce_1888.bin` and `xboxupd.bin` | `225D1C6907651126182E8A2CE74D7DF59E7970C0086848114DE20C35268609F5` |
-  | `kernel\kernel_17559.bin` | The rest of that output | `E1D1C87DBCBEC01C71C5400CC129A462FA46738D267E29151A91C5354BDF6CB8` |
+  | `kernel\ce_1888.bin` | `common` folder of XeBuild, from J-Runner with Extras | `D3AFD03378F4CE503690A8F228C1F02614A080EAADAAE33DDF515FFDDA8620DB` |
+  | `kernel\xboxupd.bin` | Inside `17559\su20076000_00000000` from XeBuild. It's an STFS package (`PIRS`), any tool that opens those can extract it. | `2F85E912775B12F0740DD86AB518D303C7BA6FE837A05CAD7D951C433376D537` |
 
 ## Build workflow
 
@@ -24,6 +24,7 @@
   ```
   go run .
   ```
+  This also creates `output\SE_17559.bin`, the HV and kernel before the patches. To open them in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
 - Copy the shadowboot image to the console:
   ```
   & "$env:XEDK\bin\win32\xbcp.exe" /y ".\output\xboxromw2d.bin" "xE:\DevShadowBoot"
