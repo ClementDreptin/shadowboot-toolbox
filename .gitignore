@@ -5,6 +5,3 @@
 /bootloaders/
 /kernel/
 /keys/
-
-# Output of go build
-/shadowboot.exe

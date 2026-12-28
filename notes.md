@@ -6,44 +6,47 @@
   ```
   git submodule update --init
   ```
-- Install [Go](https://go.dev/dl/) 1.25.4 or later. The first build downloads [lzx-go](https://github.com/kukrimate/lzx-go), which does the LZX compression.
-- Add these files. They belong to Microsoft, so they aren't in the repository. The build checks that they are the expected ones.
+- Install Python 3.10 or later.
+- Add these files. They belong to Microsoft, so they aren't in the repository. ShadowBuilder checks the bootloaders and the key.
 
   | File | Source | SHA256 |
   | - | - | - |
-  | `keys\1BL_key.bin` | `XECRYPT_1BL_KEY` in `XeCrypt.py` from [Xbox-360-Crypto](https://github.com/GoobyCorp/Xbox-360-Crypto), as 16 raw bytes | `D59238767D1BDE5B98C35C6BB48A4F5A48FC7E0D2D187A0715B897AA86AF8BC1` |
-  | `bootloaders\SB_10375.bin` | XeBuild, from J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
-  | `bootloaders\sc_17489.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
-  | `bootloaders\SD_12611.bin` | XeBuild, from J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `kernel\SE_17559.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
+  | `keys\1blkey.txt` | `XECRYPT_1BL_KEY` in `XeCrypt.py` from [Xbox-360-Crypto](https://github.com/GoobyCorp/Xbox-360-Crypto), as 32 hex digits | |
+  | `bootloaders\sb.bin` | `SB_10375.bin` from XeBuild, in J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
+  | `bootloaders\sc.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
+  | `bootloaders\sd.bin` | `SD_12611.bin` from XeBuild, in J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
+  | `kernel\ce_17559.bin` | See below | |
 
-### SE_17559.bin
+### ce_17559.bin
 
-This is the 17559 HV and kernel, decompressed and without patches. It's made from two Microsoft files:
+This is the 17559 HV and kernel, without patches. It's made from two Microsoft files:
 
 | File | Source | SHA256 |
 | - | - | - |
 | `ce_1888.bin` | `common` folder of XeBuild, from J-Runner with Extras | `D3AFD03378F4CE503690A8F228C1F02614A080EAADAAE33DDF515FFDDA8620DB` |
 | `xboxupd.bin` | Inside `17559\su20076000_00000000` from XeBuild. It's an STFS package (`PIRS`), any tool that opens those can extract it. | `2F85E912775B12F0740DD86AB518D303C7BA6FE837A05CAD7D951C433376D537` |
 
-Combine them with [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool):
+Combine and compress them with [xenon-bltool](https://github.com/mitchellwaite/xenon-bltool/tree/compress-ce). Use the `compress-ce` branch of this fork, the original can't compress:
 
 ```
 xenon-bltool xboxupd xboxupd.bin ce_1888.bin SE_17559.bin
+xenon-bltool compress SE_17559.bin ce_17559.bin
 ```
 
-To open it in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
+The SHA256 of `SE_17559.bin` must be `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C`. The build doesn't use this file, but it can be opened in IDA: the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
 
 ## Build workflow
 
 - Build the patches and the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
   ```
-  go run .
+  .\build.ps1
   ```
-- Copy the shadowboot image to the console:
+- Or build it and copy it to `xE:\DevShadowBoot` on the console:
   ```
-  & "$env:XEDK\bin\win32\xbcp.exe" /y ".\output\xboxromw2d.bin" "xE:\DevShadowBoot"
+  .\build.ps1 -Copy
   ```
+
+The image is for a console with a retail CPU: the SB is patched because the original one only accepts devkit CPUs. The patched SB doesn't check the signature of the SD, so the signing key from the SDK isn't needed.
 
 ## Settings
 
@@ -51,16 +54,15 @@ The shadowboot image keeps its settings in `HDD:\Filesystems\17559\Mobile?.dat`,
 
 ## Tested images
 
-Building again from the same commit gives the same image.
+ShadowBuilder uses random nonces, so the SHA256 changes with every build. The first three images were made by the previous builders, written in Python and then Go (last version in `2a62de6`).
 
 | Date | xbox360_xebuild_patches | SHA256 of `xboxromw2d.bin` | Result |
 | - | - | - | - |
 | 2026-12-28 | `6791c74` | `166B9A2A95A943B23E8D2C500E875426E5EA25AF538FC80F16CA5ABBF2936AFC` | Reaches the dashboard, DashLaunch loads, retail XEXs start. Compressed with the LZX DLLs from Xbox-360-Crypto, before the switch to lzx-go. |
 | 2026-12-28 | `6791c74` | `D00493B015ECFADCCAB102B9A371779B437733055A3CED1B349C4057490C285D` | First image compressed with lzx-go. Reaches the dashboard, but `MobileB.dat` gets corrupted on the second boot, like with the previous image. |
 | 2026-12-28 | `6791c74` | `07DC25179717D1818B4906791A7BDADA7B58BB5703ECE0843922A12B740939D7` | Adds a fix for `settings_hdd.S`, which is part of `xbox360_xebuild_patches` since `68b5303` and gives the same image. Settings are kept after several boots and `MobileB.dat` isn't corrupted. DashLaunch loads, unsigned retail XEXs start. |
+| 2026-12-29 | `68b5303` | `604780385650F5706EE396F71DEFC53BBF07F5288374E622536E6A950923DCA4` | First image from ShadowBuilder (`a444051`). Reaches the dashboard in 1080p, settings are kept after a reboot. DashLaunch loads, signed and unsigned retail XEXs start. |
 
 ## License
 
-GPL-2.0-only, see `LICENSE`. This is required by lzx-go, which has the same license and gets linked into the program.
-
-`image.go` is based on Xbox-360-Crypto, so it has to keep the BSD 3-Clause notice at its top. `xbox360_xebuild_patches` is a separate project with its own license (MIT).
+MIT, see `LICENSE`. The submodules are separate projects: `xbox360_xebuild_patches` has its own MIT license and `ShadowBuilder` doesn't have one yet.

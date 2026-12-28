@@ -1,3 +1,6 @@
 [submodule "xbox360_xebuild_patches"]
 	path = xbox360_xebuild_patches
 	url = https://github.com/mitchellwaite/xbox360_xebuild_patches.git
+[submodule "ShadowBuilder"]
+	path = ShadowBuilder
+	url = https://github.com/mitchellwaite/ShadowBuilder
