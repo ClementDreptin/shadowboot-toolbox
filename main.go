@@ -42,10 +42,8 @@ func readInput(name string) ([]byte, error) {
 	return data, nil
 }
 
-// Assembles a patch file from the xbox360_xebuild_patches submodule
+// Assembles a patch file
 func buildPatches(source string) ([]byte, error) {
-	source = filepath.Join(patchesDir, "src", source)
-
 	dir, err := os.MkdirTemp("", "shadowboot")
 	if err != nil {
 		return nil, err
@@ -135,9 +133,10 @@ func build() error {
 		data   *[]byte
 		source string
 	}{
-		{"SB", &sb, "2BL/10375/sb_shadowboot.S"},
-		{"SD", &sd, "4BL/12611/sd_shadowboot.S"},
-		{"HV and kernel", &hvKernel, "KHV/17559/khv_17559_shadowboot.S"},
+		{"SB", &sb, patchesDir + "/src/2BL/10375/sb_shadowboot.S"},
+		{"SD", &sd, patchesDir + "/src/4BL/12611/sd_shadowboot.S"},
+		{"HV and kernel", &hvKernel, patchesDir + "/src/KHV/17559/khv_17559_shadowboot.S"},
+		{"Settings fix", &hvKernel, "patches/settings_hdd_fix.S"},
 	} {
 		patches, err := buildPatches(target.source)
 		if err != nil {
