@@ -1,0 +1,3 @@
+[submodule "xbox360_xebuild_patches"]
+	path = xbox360_xebuild_patches
+	url = https://github.com/mitchellwaite/xbox360_xebuild_patches.git
