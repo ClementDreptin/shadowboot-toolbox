@@ -45,9 +45,6 @@ Building again from the same commit gives the same image.
 
 ## License
 
-The code in this repository is MIT, see `LICENSE`. Two exceptions:
+GPL-2.0-only, see `LICENSE`. This is required by lzx-go, which has the same license and gets linked into the program.
 
-- The parts of `image.go` based on Xbox-360-Crypto use the BSD 3-Clause License, see `LICENSE.Xbox-360-Crypto`.
-- The `xbox360_xebuild_patches` submodule has its own MIT license.
-
-lzx-go is GPL-2.0-only and gets linked into the program, so a compiled executable can only be shared under the GPL-2.0, with its source code.
+`image.go` is based on Xbox-360-Crypto, so it has to keep the BSD 3-Clause notice at its top. `xbox360_xebuild_patches` is a separate project with its own license (MIT).

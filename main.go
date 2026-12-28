@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Copyright (c) 2026 Clément Dreptin
+
 // Builds the 17559 shadowboot image from the bootloaders, HV, kernel and patches.
 //
 // Output: output/xboxromw2d.bin
