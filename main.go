@@ -3,8 +3,7 @@
 
 // Builds the 17559 shadowboot image from the bootloaders, HV, kernel and patches.
 //
-// Output: output/xboxromw2d.bin, and output/SE_17559.bin which has the HV and
-// kernel before the patches
+// Output: output/xboxromw2d.bin
 package main
 
 import (
@@ -23,7 +22,6 @@ const (
 	patchesDir = "xbox360_xebuild_patches"
 	outputDir  = "output"
 	imagePath  = outputDir + "/xboxromw2d.bin"
-	sePath     = outputDir + "/SE_17559.bin"
 )
 
 // These aren't in the repository, see notes.md for where to get them
@@ -32,8 +30,7 @@ var inputs = map[string]string{
 	"bootloaders/SB_10375.bin": "EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304",
 	"bootloaders/sc_17489.bin": "370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391",
 	"bootloaders/SD_12611.bin": "3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB",
-	"kernel/ce_1888.bin":       "D3AFD03378F4CE503690A8F228C1F02614A080EAADAAE33DDF515FFDDA8620DB",
-	"kernel/xboxupd.bin":       "2F85E912775B12F0740DD86AB518D303C7BA6FE837A05CAD7D951C433376D537",
+	"kernel/SE_17559.bin":      "951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C",
 }
 
 func readInput(name string) ([]byte, error) {
@@ -131,16 +128,7 @@ func build() error {
 	sb := files["bootloaders/SB_10375.bin"]
 	sc := files["bootloaders/sc_17489.bin"]
 	sd := files["bootloaders/SD_12611.bin"]
-	hvKernel, err := makeHVKernel(files["kernel/ce_1888.bin"], files["kernel/xboxupd.bin"], key)
-	if err != nil {
-		return err
-	}
-	if err := os.MkdirAll(outputDir, 0o755); err != nil {
-		return err
-	}
-	if err := os.WriteFile(sePath, hvKernel, 0o644); err != nil {
-		return err
-	}
+	hvKernel := files["kernel/SE_17559.bin"]
 
 	for _, target := range []struct {
 		name   string
@@ -163,6 +151,9 @@ func build() error {
 	stages := [][]byte{sb, sc, sd, makeSE(hvKernel)}
 	image := makeImage(stages, key)
 	if err := verifyImage(image, stages, hvKernel, key); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return err
 	}
 	if err := os.WriteFile(imagePath, image, 0o644); err != nil {
