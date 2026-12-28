@@ -3,6 +3,7 @@
 Output: output/xboxromw2d.bin
 
 Based on shadowboot.py from https://github.com/GoobyCorp/Xbox-360-Crypto
+Copyright (c) 2022, GoobyCorp, BSD 3-Clause License, see lzx/LICENSE
 
 Image layout, all big endian:
   flash header, then the SB, SC, SD and SE stages, padded to 0x1000
