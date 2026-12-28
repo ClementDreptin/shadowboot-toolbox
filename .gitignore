@@ -6,5 +6,5 @@
 /kernel/
 /keys/
 
-# Python
-__pycache__/
+# Output of go build
+/shadowboot.exe

@@ -6,8 +6,8 @@
   ```
   git submodule update --init
   ```
-- Install Python 3 (64-bit), no packages are needed.
-- Add these files. They belong to Microsoft, so they aren't in the repository. `build_image.py` checks that they are the expected ones.
+- Install [Go](https://go.dev/dl/) 1.25.4 or later. The first build downloads [lzx-go](https://github.com/kukrimate/lzx-go), which does the LZX compression.
+- Add these files. They belong to Microsoft, so they aren't in the repository. The build checks that they are the expected ones.
 
   | File | Source | SHA256 |
   | - | - | - |
@@ -18,17 +18,11 @@
   | `kernel\hv_17559.bin` | First 0x40000 bytes of the output of xenon-bltool, from `ce_1888.bin` and `xboxupd.bin` | `225D1C6907651126182E8A2CE74D7DF59E7970C0086848114DE20C35268609F5` |
   | `kernel\kernel_17559.bin` | The rest of that output | `E1D1C87DBCBEC01C71C5400CC129A462FA46738D267E29151A91C5354BDF6CB8` |
 
-The DLLs in `lzx` come from Xbox-360-Crypto, see `lzx\LICENSE`.
-
 ## Build workflow
 
-- Build the SB, SD, HV and kernel patches, the output files will be in `output`:
+- Build the patches and the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
   ```
-  .\build_patches.ps1
-  ```
-- Build the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
-  ```
-  python .\build_image.py
+  go run .
   ```
 - Copy the shadowboot image to the console:
   ```
@@ -41,8 +35,14 @@ Building again from the same commit gives the same image.
 
 | Date | xbox360_xebuild_patches | SHA256 of `xboxromw2d.bin` | Result |
 | - | - | - | - |
-| 2026-12-28 | `6791c74` | `166B9A2A95A943B23E8D2C500E875426E5EA25AF538FC80F16CA5ABBF2936AFC` | Reaches the dashboard, DashLaunch loads, retail XEXs start |
+| 2026-12-28 | `6791c74` | `166B9A2A95A943B23E8D2C500E875426E5EA25AF538FC80F16CA5ABBF2936AFC` | Reaches the dashboard, DashLaunch loads, retail XEXs start. Compressed with the LZX DLLs from Xbox-360-Crypto, before the switch to lzx-go. |
+| Not tested yet | `6791c74` | `D00493B015ECFADCCAB102B9A371779B437733055A3CED1B349C4057490C285D` | First image compressed with lzx-go |
 
 ## License
 
-MIT, see `LICENSE`. The parts of `build_image.py` based on Xbox-360-Crypto and the DLLs in `lzx` use the BSD 3-Clause License, see `lzx\LICENSE`. The `xbox360_xebuild_patches` submodule has its own MIT license.
+The code in this repository is MIT, see `LICENSE`. Two exceptions:
+
+- The parts of `image.go` based on Xbox-360-Crypto use the BSD 3-Clause License, see `LICENSE.Xbox-360-Crypto`.
+- The `xbox360_xebuild_patches` submodule has its own MIT license.
+
+lzx-go is GPL-2.0-only and gets linked into the program, so a compiled executable can only be shared under the GPL-2.0, with its source code.
