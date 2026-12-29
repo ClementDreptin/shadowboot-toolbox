@@ -4,3 +4,6 @@
 [submodule "ShadowBuilder"]
 	path = ShadowBuilder
 	url = https://github.com/mitchellwaite/ShadowBuilder
+[submodule "ExShadowBoot"]
+	path = ExShadowBoot
+	url = https://codeberg.org/hax360/ExShadowBoot

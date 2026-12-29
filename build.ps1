@@ -26,6 +26,7 @@ try {
     # The console has a retail CPU, so it needs a patched SB
     Invoke-Tool 'python' '-B', '-m', 'shadowbuilder', 'bootloaders\ce_17559.bin', '--patches', 'output\patches.bin', '--patch-sb', '-o', $image
 } finally {
+    Remove-Item 'output\patches.o', 'output\patches.bin' -ErrorAction Ignore
     $env:PYTHONPATH = $oldPythonPath
     Pop-Location
 }

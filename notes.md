@@ -7,6 +7,7 @@
   git submodule update --init
   ```
 - Install Python 3.10 or later.
+- Install the Xbox 360 SDK, to build DevShadowBoot and copy it to the console.
 - Add these files. They belong to Microsoft, so they aren't in the repository. ShadowBuilder checks the bootloaders and the key.
 
   | File | Source | SHA256 |
@@ -15,7 +16,7 @@
   | `bootloaders\sb.bin` | `SB_10375.bin` from XeBuild, in J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
   | `bootloaders\sc.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
   | `bootloaders\sd.bin` | `SD_12611.bin` from XeBuild, in J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `bootlaoders\ce_17559.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
+  | `bootloaders\ce_17559.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
 
 ### ce_17559.bin
 
@@ -43,6 +44,17 @@ To open it in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel 
 
 The image is for a console with a retail CPU: the SB is patched because the original one only accepts devkit CPUs. The patched SB doesn't check the signature of the SD, so the signing key from the SDK isn't needed.
 
+## DevShadowBoot
+
+DevShadowBoot starts the shadowboot image from the dev OS. It's part of [ExShadowBoot](https://codeberg.org/hax360/ExShadowBoot).
+
+- Build it and copy it to `xE:\DevShadowBoot` on the default console:
+  ```
+  .\devshadowboot.ps1
+  ```
+
+It loads `xboxromw2d.bin` from its own folder. The dev OS has to be 17489, or RGLoader, which says it's 17559.
+
 ## Settings
 
 The shadowboot image keeps its settings in `HDD:\Filesystems\17559\Mobile?.dat`, the dev OS keeps its own in flash. If they get corrupted (480p instead of 1080p for example), delete these files and the settings will be read from flash again.
@@ -61,4 +73,4 @@ ShadowBuilder uses random nonces, so the SHA256 changes with every build. The fi
 
 ## License
 
-MIT, see `LICENSE`. The submodules are separate projects: `xbox360_xebuild_patches` has its own MIT license and `ShadowBuilder` doesn't have one yet.
+MIT, see `LICENSE`. The submodules are separate projects: `xbox360_xebuild_patches` has its own MIT license `ShadowBuilder` and `ExShadowBoot` don't have one yet.
