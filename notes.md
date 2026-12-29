@@ -7,7 +7,7 @@
   git submodule update --init
   ```
 - Install Python 3.10 or later.
-- Install the Xbox 360 SDK, to build DevShadowBoot and copy it to the console.
+- Install the Xbox 360 SDK, to build DevShadowBoot and copy files to the console.
 - Install WSL with `gcc` and `make`, to build [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool). It doesn't compile with Visual Studio.
 - Add these files. They belong to Microsoft, so they aren't in the repository. ShadowBuilder checks the bootloaders and the key.
 
@@ -37,7 +37,7 @@ Microsoft only released the retail 17559 HV and kernel as an update to 1888.
 
 ## Build workflow
 
-- Build the patches and the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
+- Build the patches and the shadowboot image, and copy it to `xE:\DevShadowBoot` on the default console. The image is also in `output\xboxromw2d.bin`, even if the copy fails:
   ```
   python build.py
   ```
