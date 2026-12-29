@@ -1,7 +1,7 @@
 # Build output
 /output/
 
-# Microsoft files, see README.md for where to get them
+# Microsoft files, see README.md for the list
 /bootloaders/*
 !/bootloaders/.gitkeep
 /keys/*
