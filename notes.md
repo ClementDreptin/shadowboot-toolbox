@@ -15,11 +15,11 @@
   | `bootloaders\sb.bin` | `SB_10375.bin` from XeBuild, in J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
   | `bootloaders\sc.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
   | `bootloaders\sd.bin` | `SD_12611.bin` from XeBuild, in J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `kernel\ce_17559.bin` | See below | |
+  | `kernel\CE_17559.bin` | See below | |
 
-### ce_17559.bin
+### CE_17559.bin
 
-This is the 17559 HV and kernel, without patches. It's made from two Microsoft files:
+This is the retail 17559 HV and kernel, compressed and without patches. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. Microsoft only released 17559 as an update to 1888, so it's made from two Microsoft files:
 
 | File | Source | SHA256 |
 | - | - | - |
@@ -29,11 +29,11 @@ This is the 17559 HV and kernel, without patches. It's made from two Microsoft f
 Combine and compress them with [xenon-bltool](https://github.com/mitchellwaite/xenon-bltool/tree/compress-ce). Use the `compress-ce` branch of this fork, the original can't compress:
 
 ```
-xenon-bltool xboxupd xboxupd.bin ce_1888.bin SE_17559.bin
-xenon-bltool compress SE_17559.bin ce_17559.bin
+xenon-bltool xboxupd xboxupd.bin ce_1888.bin CE_17559_decompressed.bin
+xenon-bltool compress CE_17559_decompressed.bin CE_17559.bin
 ```
 
-The SHA256 of `SE_17559.bin` must be `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C`. The build doesn't use this file, but it can be opened in IDA: the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
+The SHA256 of `CE_17559_decompressed.bin` must be `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C`. The build doesn't use this file, but it can be opened in IDA: the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
 
 ## Build workflow
 
