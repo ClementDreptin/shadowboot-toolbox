@@ -32,7 +32,7 @@ try:
     )
 
     # /t creates the folder if it doesn't exist
-    subprocess.run([XBCP, "/y", "/t", image, r"xE:\DevShadowBoot"], check=True)
+    subprocess.run([XBCP, "/y", "/t", image, r"xE:\DevShadowBoot\xboxromw2d.bin"], check=True)
 except subprocess.CalledProcessError as error:
     sys.exit(f"error: {error}")
 finally:
