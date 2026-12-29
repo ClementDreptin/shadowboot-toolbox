@@ -7,3 +7,6 @@
 [submodule "ExShadowBoot"]
 	path = ExShadowBoot
 	url = https://codeberg.org/hax360/ExShadowBoot
+[submodule "xenon-bltool"]
+	path = xenon-bltool
+	url = https://github.com/InvoxiPlayGames/xenon-bltool

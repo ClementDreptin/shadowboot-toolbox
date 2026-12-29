@@ -8,6 +8,7 @@
   ```
 - Install Python 3.10 or later.
 - Install the Xbox 360 SDK, to build DevShadowBoot and copy it to the console.
+- Install WSL with `gcc` and `make`, to build [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool). It doesn't compile with Visual Studio.
 - Add these files. They belong to Microsoft, so they aren't in the repository. ShadowBuilder checks the bootloaders and the key.
 
   | File | Source | SHA256 |
@@ -16,24 +17,23 @@
   | `bootloaders\sb.bin` | `SB_10375.bin` from XeBuild, in J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
   | `bootloaders\sc.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
   | `bootloaders\sd.bin` | `SD_12611.bin` from XeBuild, in J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `bootloaders\ce_17559.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
+  | `bootloaders\ce_1888.bin` | `common` folder of XeBuild, from J-Runner with Extras | `D3AFD03378F4CE503690A8F228C1F02614A080EAADAAE33DDF515FFDDA8620DB` |
+  | `bootloaders\xboxupd.bin` | Inside `17559\su20076000_00000000` from XeBuild. It's an STFS package (`PIRS`), any tool that opens those can extract it. | `2F85E912775B12F0740DD86AB518D303C7BA6FE837A05CAD7D951C433376D537` |
 
-### ce_17559.bin
+## HV and kernel
 
-This is the retail 17559 HV and kernel, decompressed and without patches. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. Microsoft only released 17559 as an update to 1888, so it's made from two Microsoft files:
+Microsoft only released the retail 17559 HV and kernel as an update to 1888.
 
-| File | Source | SHA256 |
-| - | - | - |
-| `ce_1888.bin` | `common` folder of XeBuild, from J-Runner with Extras | `D3AFD03378F4CE503690A8F228C1F02614A080EAADAAE33DDF515FFDDA8620DB` |
-| `xboxupd.bin` | Inside `17559\su20076000_00000000` from XeBuild. It's an STFS package (`PIRS`), any tool that opens those can extract it. | `2F85E912775B12F0740DD86AB518D303C7BA6FE837A05CAD7D951C433376D537` |
+- Apply the update, this only has to be done once:
+  ```
+  .\kernel.ps1
+  ```
 
-Combine them with [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool):
-
-```
-xenon-bltool xboxupd xboxupd.bin ce_1888.bin ce_17559.bin
-```
-
-To open it in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
+| Output | Content |
+| - | - |
+| `bootloaders\ce_17559.bin` | HV and kernel, decompressed and without patches. Used to build the shadowboot image. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. |
+| `output\hv_17559.bin` | HV, to load in IDA at address 0 |
+| `output\xboxkrnl_17559.exe` | Kernel, to load in IDA as a PE file. In `ce_17559.bin` it's laid out like in memory, which IDA doesn't load correctly. |
 
 ## Build workflow
 
@@ -73,4 +73,4 @@ ShadowBuilder uses random nonces, so the SHA256 changes with every build. The fi
 
 ## License
 
-MIT, see `LICENSE`. The submodules are separate projects: `xbox360_xebuild_patches` has its own MIT license `ShadowBuilder` and `ExShadowBoot` don't have one yet.
+MIT, see `LICENSE`. The submodules are separate projects: `xbox360_xebuild_patches` has its own MIT license, `xenon-bltool` is GPL-2.0, `ShadowBuilder` and `ExShadowBoot` don't have one yet.
