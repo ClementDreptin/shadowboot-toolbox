@@ -26,7 +26,7 @@ Microsoft only released the retail 17559 HV and kernel as an update to 1888.
 
 - Apply the update, this only has to be done once:
   ```
-  .\kernel.ps1
+  python kernel.py
   ```
 
 | Output | Content |
@@ -39,7 +39,7 @@ Microsoft only released the retail 17559 HV and kernel as an update to 1888.
 
 - Build the patches and the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
   ```
-  .\build.ps1
+  python build.py
   ```
 
 The image is for a console with a retail CPU: the SB is patched because the original one only accepts devkit CPUs. The patched SB doesn't check the signature of the SD, so the signing key from the SDK isn't needed.
@@ -50,7 +50,7 @@ DevShadowBoot starts the shadowboot image from the dev OS. It's part of [ExShado
 
 - Build it and copy it to `xE:\DevShadowBoot` on the default console:
   ```
-  .\devshadowboot.ps1
+  python devshadowboot.py
   ```
 
 It loads `xboxromw2d.bin` from its own folder. The dev OS has to be 17489, or RGLoader, which says it's 17559.
