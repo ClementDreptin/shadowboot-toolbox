@@ -15,9 +15,9 @@
   | `bootloaders\sb.bin` | `SB_10375.bin` from XeBuild, in J-Runner with Extras | `EDBA20DEFE5EDD2252B836F91D5E72018C56848DA40381373C7D0FBFB0329304` |
   | `bootloaders\sc.bin` | SC 17489 for slim consoles, also found in the RGLoader 17559 shadowboot image. `SC_17489.bin` from XeBuild is the one for phat consoles. | `370840C7ED1A75919BD4EEA45D1A919FE66D70ABA7F7D8F865C27A7BAF6AB391` |
   | `bootloaders\sd.bin` | `SD_12611.bin` from XeBuild, in J-Runner with Extras | `3D5E2281F21F22C24D82803EF0E3371AC95DA3565C11DA3088DFD0043CE134CB` |
-  | `kernel\CE_17559_decompressed.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
+  | `bootlaoders\ce_17559.bin` | See below | `951EF69619FB0C6940480C245B999A014F9310E1D723F2A4FD6F83A77298F41C` |
 
-### CE_17559_decompressed.bin
+### ce_17559.bin
 
 This is the retail 17559 HV and kernel, decompressed and without patches. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. Microsoft only released 17559 as an update to 1888, so it's made from two Microsoft files:
 
@@ -29,7 +29,7 @@ This is the retail 17559 HV and kernel, decompressed and without patches. CE is 
 Combine them with [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool):
 
 ```
-xenon-bltool xboxupd xboxupd.bin ce_1888.bin CE_17559_decompressed.bin
+xenon-bltool xboxupd xboxupd.bin ce_1888.bin ce_17559.bin
 ```
 
 To open it in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel is the rest (address 0x80040000).
@@ -39,10 +39,6 @@ To open it in IDA, the HV is the first 0x40000 bytes (address 0) and the kernel 
 - Build the patches and the shadowboot image, the output file will be in `output\xboxromw2d.bin`:
   ```
   .\build.ps1
-  ```
-- Or build it and copy it to `xE:\DevShadowBoot` on the console:
-  ```
-  .\build.ps1 -Copy
   ```
 
 The image is for a console with a retail CPU: the SB is patched because the original one only accepts devkit CPUs. The patched SB doesn't check the signature of the SD, so the signing key from the SDK isn't needed.

@@ -2,6 +2,7 @@
 /output/
 
 # Microsoft files, see notes.md for where to get them
-/bootloaders/
-/kernel/
-/keys/
+/bootloaders/*
+!/bootloaders/.gitkeep
+/keys/*
+!/keys/.gitkeep

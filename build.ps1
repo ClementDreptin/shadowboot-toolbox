@@ -1,8 +1,4 @@
 # Builds the 17559 shadowboot image: output\xboxromw2d.bin
-#
-# -Copy also copies it to the console
-
-param([switch]$Copy)
 
 $ErrorActionPreference = 'Stop'
 
@@ -28,11 +24,7 @@ try {
     # ShadowBuilder looks for the bootloaders and keys in the current folder
     $env:PYTHONPATH = 'ShadowBuilder'
     # The console has a retail CPU, so it needs a patched SB
-    Invoke-Tool 'python' '-B', '-m', 'shadowbuilder', 'kernel\CE_17559_decompressed.bin', '--patches', 'output\patches.bin', '--patch-sb', '-o', $image
-
-    if ($Copy) {
-        Invoke-Tool "$env:XEDK\bin\win32\xbcp.exe" '/y', $image, 'xE:\DevShadowBoot'
-    }
+    Invoke-Tool 'python' '-B', '-m', 'shadowbuilder', 'bootloaders\ce_17559.bin', '--patches', 'output\patches.bin', '--patch-sb', '-o', $image
 } finally {
     $env:PYTHONPATH = $oldPythonPath
     Pop-Location
