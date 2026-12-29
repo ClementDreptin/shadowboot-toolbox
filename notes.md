@@ -31,7 +31,7 @@ Microsoft only released the retail 17559 HV and kernel as an update to 1888.
 
 | Output | Content |
 | - | - |
-| `bootloaders\ce_17559.bin` | HV and kernel, decompressed and without patches. Used to build the shadowboot image. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. |
+| `output\ce_17559.bin` | HV and kernel, decompressed and without patches. Used to build the shadowboot image. CE is the fifth bootloader (5BL) of retail systems, SE is the one of developer systems. |
 | `output\hv_17559.bin` | HV, to load in IDA at address 0 |
 | `output\xboxkrnl_17559.exe` | Kernel, to load in IDA as a PE file. In `ce_17559.bin` it's laid out like in memory, which IDA doesn't load correctly. |
 

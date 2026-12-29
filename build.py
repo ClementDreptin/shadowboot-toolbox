@@ -26,7 +26,7 @@ try:
     # ShadowBuilder looks for the bootloaders and keys in the current folder
     # The console has a retail CPU, so it needs a patched SB
     subprocess.run(
-        [sys.executable, "-B", "-m", "shadowbuilder", "bootloaders/ce_17559.bin", "--patches", patches, "--patch-sb", "-o", image],
+        [sys.executable, "-B", "-m", "shadowbuilder", "output/ce_17559.bin", "--patches", patches, "--patch-sb", "-o", image],
         env={**os.environ, "PYTHONPATH": "ShadowBuilder"},
         check=True,
     )

@@ -1,7 +1,7 @@
 """Builds the retail 17559 HV and kernel from the 1888 ones and Microsoft's update
 
 Output:
-  bootloaders/ce_17559.bin    HV and kernel, used by build.py
+  output/ce_17559.bin         HV and kernel, used by build.py
   output/hv_17559.bin         HV, to load in IDA at address 0
   output/xboxkrnl_17559.exe   kernel, to load in IDA as a PE file
 """
@@ -35,24 +35,23 @@ def memory_to_file(memory):
 os.chdir(Path(__file__).resolve().parent)
 
 bltool = Path("output/xenon-bltool")
-new_ce = Path("output/ce_17559.bin")
+ce_file = Path("output/ce_17559.bin")
 
-new_ce.parent.mkdir(exist_ok=True)
+ce_file.parent.mkdir(exist_ok=True)
 
 try:
     # xenon-bltool doesn't compile with Visual Studio
     subprocess.run(["wsl", "make", "-s", "-C", "xenon-bltool", "CFLAGS=-w", "TARGET=../output/xenon-bltool"], check=True)
     subprocess.run(["wsl", "./output/xenon-bltool", "xboxupd", "bootloaders/xboxupd.bin", "bootloaders/ce_1888.bin", "output/ce_17559.bin"], check=True)
 
-    ce = new_ce.read_bytes()
+    ce = ce_file.read_bytes()
     if hashlib.sha256(ce).hexdigest() != CE_HASH:
+        ce_file.unlink()
         sys.exit("error: ce_17559.bin isn't the expected file")
 
     Path("output/hv_17559.bin").write_bytes(ce[:HV_SIZE])
     Path("output/xboxkrnl_17559.exe").write_bytes(memory_to_file(ce[HV_SIZE:]))
-    new_ce.replace("bootloaders/ce_17559.bin")
 except subprocess.CalledProcessError as error:
     sys.exit(f"error: {error}")
 finally:
     bltool.unlink(missing_ok=True)
-    new_ce.unlink(missing_ok=True)
