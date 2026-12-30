@@ -50,7 +50,7 @@ Copy the system files of a retail 17559 console, for example extracted from a fr
 > [!IMPORTANT]
 > If the update files end with 2 (like `aac.xexp2` or `xenonclatin.xttp2`), rename them to end with 1.
 
-To start unsigned games and homebrew, you also need DashLaunch in that folder: `lhelper.xex`, and a `launch.xex` patched to work from the hard drive. The official `launch.xex` only works from the NAND.
+DashLaunch is optional, unsigned games and homebrew start without it. To use it, you need two more files in that folder: `lhelper.xex`, and a `launch.xex` patched to work from the hard drive. The official `launch.xex` only works from the NAND.
 
 ## Usage
 
@@ -86,12 +86,13 @@ To rebuild your patches, run `python build.py` again.
 | Problem | Solution |
 | - | - |
 | The console shows E79 | The system files are missing from `HDD:\Filesystems\17559`, or incomplete |
-| Unsigned games and homebrew don't start | `launch.xex` is missing, or it's the official version |
+| DashLaunch doesn't load | `launch.xex` is missing, or it's the official version |
 
 ## Credits
 
 - [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool): Builds `ce_17559.bin` from the base CE and the update.
 - [xbox360_xebuild_patches](https://github.com/mitchellwaite/xbox360_xebuild_patches): The HV and kernel patches.
+- [FreeMyXe](https://github.com/FreeMyXe/FreeMyXe): The idea behind the patch that starts unsigned games without DashLaunch.
 - [ShadowBuilder](https://github.com/mitchellwaite/ShadowBuilder): Builds the shadowboot image from `ce_17559.bin` and the patches.
 - [ExShadowBoot](https://codeberg.org/hax360/ExShadowBoot): Runs the shadowboot image on the console for testing.
 

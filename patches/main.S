@@ -8,5 +8,7 @@ MAKEPATCH 0x4
 	.short 0x1000	# flags
 9:
 
+.include "unsigned_xex.S"
+
 # Must stay last: the assembler ignores anything after it
 .include "khv_17559_shadowboot.S"
