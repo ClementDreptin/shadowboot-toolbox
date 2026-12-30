@@ -1,12 +1,15 @@
 # Xbox 360 shadowboot toolbox
 
-Collection of existing tools to build a shadowboot image that starts the retail 17559 kernel, with freeboot patches, on a retail Xbox 360 running the developer OS. The system files are loaded from the hard drive, so nothing is written to the NAND.
+Collection of existing tools to build a shadowboot image that starts the retail 17559 kernel, with freeboot patches, on a retail Xbox 360 running the developer OS or the retail OS. The system files are loaded from the hard drive, so nothing is written to the NAND.
 
 ## Requirements
 
 **On the console**
 
-- A retail console running the 17489 developer OS, or RGLoader
+- A retail console running one of these:
+  - The 17489 developer OS, or RGLoader
+  - The 17559 retail OS, with freeboot patches (RGH or JTAG)
+- XBDM, to copy the files from the PC. Without it, the scripts stop at the copy, but the files are in `output` and you can copy them yourself.
 - A hard drive
 
 **On the PC**
@@ -55,15 +58,17 @@ Run these from the root of the repository, with the console turned on:
    ```
    python kernel.py
    ```
-2. Build DevShadowBoot, the program that starts the image, and copy it to the console. You only need to do this once.
+2. Build the programs that start the image, and copy them to the console. You only need to do this once.
    ```
-   python devshadowboot.py
+   python exshadowboot.py
    ```
 3. Build the shadowboot image and copy it to the console. Do this again whenever the patches change.
    ```
    python build.py
    ```
-4. On the console, start `xE:\DevShadowBoot\DevShadowBoot.xex` (same as `HDD:\DEVKIT\DevShadowBoot\DevShadowBoot.xex`). The console goes to the retail dashboard.
+4. On the console, start the program for the OS it's running. Both are in `xE:\ExShadowBoot` (same as `HDD:\DEVKIT\ExShadowBoot`). The console goes to the retail dashboard.
+   - Developer OS: `DevShadowBoot.xex`
+   - Retail OS: `ExShadowBoot.xex`, which needs `HvxShadowBoot.bin` next to it
 
 The scripts also leave everything they build in `output`. `hv_17559.bin` and `xboxkrnl_17559.exe` are only there to be opened in a disassembler if needed.
 
