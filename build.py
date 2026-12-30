@@ -28,7 +28,7 @@ image.parent.mkdir(exist_ok=True)
 image.unlink(missing_ok=True)
 
 try:
-    subprocess.run([Path(PATCHES, "bin/xenon-as.exe"), f"{SOURCE}/khv_17559_shadowboot.S", "-I", f"{PATCHES}/include", "-I", f"{SOURCE}/inc", "-o", obj], check=True)
+    subprocess.run([Path(PATCHES, "bin/xenon-as.exe"), "patches.S", "-I", f"{PATCHES}/include", "-I", SOURCE, "-I", f"{SOURCE}/inc", "-o", obj], check=True)
     subprocess.run([Path(PATCHES, "bin/xenon-objcopy.exe"), "-O", "binary", obj, patches], check=True)
 
     # ShadowBuilder looks for the bootloaders and keys in the current folder
