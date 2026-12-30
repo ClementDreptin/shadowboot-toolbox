@@ -75,6 +75,12 @@ Run these from the root of the repository, with the console turned on:
 
 The scripts also leave everything they build in `output`. `hv_17559.bin` and `xboxkrnl_17559.exe` are only there to be opened in a disassembler if needed.
 
+## Custom patches
+
+Add your patches to `patches\main.S`, before the last line. You can write them in other files in `patches`, and include them there. You can also include the optional patches from `xbox360_xebuild_patches\src\KHV\17559`.
+
+To rebuild your patches, run `python build.py` again.
+
 ## Troubleshooting
 
 | Problem | Solution |
