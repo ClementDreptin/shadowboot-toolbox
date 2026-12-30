@@ -6,6 +6,8 @@
 # - valid: signed by the SDK, use the devkit AES key
 # - invalid: use the retail AES key
 
+.include "macros.S"
+
 .set XeCryptBnQwBeSigVerify, 0x20680
 .set VerifySignatureCall, 0x29B04	# where the HV checks the signature of a XEX
 .set VerifySdkSignature, 0x2E890	# our function, in the unused space after the code
