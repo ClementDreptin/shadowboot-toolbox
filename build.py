@@ -1,5 +1,6 @@
 """Builds the 17559 shadowboot image and copies it to the console: xE:\\ExShadowBoot\\xboxromw2d.bin"""
 
+import argparse
 import os
 import subprocess
 import sys
@@ -8,6 +9,13 @@ from pathlib import Path
 PATCHES = "xbox360_xebuild_patches"
 SOURCE = f"{PATCHES}/src/KHV/17559"
 XBCP = f"{os.environ['XEDK']}/bin/win32/xbcp.exe"
+
+parser = argparse.ArgumentParser(description="Builds the 17559 shadowboot image and copies it to the console")
+parser.add_argument("--devkit", action="store_true", help="build for real devkit hardware, instead of a retail console")
+args = parser.parse_args()
+
+# Retail CPUs need a patched SB, devkits only accept the original one
+sb_options = [] if args.devkit else ["--patch-sb"]
 
 os.chdir(Path(__file__).resolve().parent)
 
@@ -24,9 +32,8 @@ try:
     subprocess.run([Path(PATCHES, "bin/xenon-objcopy.exe"), "-O", "binary", obj, patches], check=True)
 
     # ShadowBuilder looks for the bootloaders and keys in the current folder
-    # The console has a retail CPU, so it needs a patched SB
     subprocess.run(
-        [sys.executable, "-B", "-m", "shadowbuilder", "output/ce_17559.bin", "--patches", patches, "--patch-sb", "-o", image],
+        [sys.executable, "-B", "-m", "shadowbuilder", "output/ce_17559.bin", "--patches", patches, *sb_options, "-o", image],
         env={**os.environ, "PYTHONPATH": "ShadowBuilder"},
         check=True,
     )

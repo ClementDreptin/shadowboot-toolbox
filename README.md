@@ -1,14 +1,15 @@
 # Xbox 360 shadowboot toolbox
 
-Collection of existing tools to build a shadowboot image that starts the retail 17559 kernel, with freeboot patches, on a retail Xbox 360 running the developer OS or the retail OS. The system files are loaded from the hard drive, so nothing is written to the NAND.
+Collection of existing tools to build a shadowboot image that starts the retail 17559 kernel, with freeboot patches, on an Xbox 360 running the developer OS or the retail OS. The system files are loaded from the hard drive, so nothing is written to the NAND.
 
 ## Requirements
 
 **On the console**
 
-- A retail console running one of these:
-  - The 17489 developer OS, or RGLoader
-  - The 17559 retail OS, with freeboot patches (RGH or JTAG)
+- One of these consoles:
+  - A devkit running the 17489 developer OS
+  - A retail console running the 17489 developer OS with RGLoader or XDKBuild
+  - A retail console running the 17559 retail OS, with freeboot patches (RGH or JTAG)
 - XBDM, to copy the files from the PC. Without it, the scripts stop at the copy, but the files are in `output` and you can copy them yourself.
 - A hard drive
 
@@ -40,6 +41,7 @@ These files belong to Microsoft, so they aren't included. The bootloaders must b
 | `bootloaders\ce_1888.bin` | CE (5BL) 1888 |
 | `bootloaders\xboxupd.bin` | 17559 system update file inside the STFS package `su20076000_00000000` (downloadable on Microsoft's website) |
 | `keys\1blkey.txt` | The 1BL key as 32 hex digits |
+| `keys\SB_priv.bin` | The Xbox 360 SDK's signing key, only required for devkits |
 
 ### 3. Copy the system files to the console
 
@@ -66,6 +68,7 @@ Run these from the root of the repository, with the console turned on:
    ```
    python build.py
    ```
+   On real devkit hardware, add `--devkit`. Don't use it on a retail console, even if it runs the developer OS with RGLoader or XDKBuild.
 4. On the console, start the program for the OS it's running. Both are in `xE:\ExShadowBoot` (same as `HDD:\DEVKIT\ExShadowBoot`). The console goes to the retail dashboard.
    - Developer OS: `DevShadowBoot.xex`
    - Retail OS: `ExShadowBoot.xex`, which needs `HvxShadowBoot.bin` next to it
