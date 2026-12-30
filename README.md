@@ -24,7 +24,7 @@ Collection of existing tools to build a shadowboot image that starts the retail 
 ### 1. Get the code
 
 ```
-git clone --recurse-submodules <url>
+git clone --recurse-submodules https://github.com/ClementDreptin/shadowboot-toolbox
 ```
 
 If you already cloned it without the submodules, run `git submodule update --init`.
