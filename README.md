@@ -17,7 +17,7 @@ Collection of existing tools to build a shadowboot image that starts the retail 
 
 - Windows, with Python 3.10 or later
 - The Xbox 360 SDK, with your console set as the default one in Xbox 360 Neighborhood
-- WSL, with `gcc` and `make`
+- Visual Studio, with the "Desktop development with C++" workload and the "C++ Clang tools for Windows" component
 
 ## Setup
 
