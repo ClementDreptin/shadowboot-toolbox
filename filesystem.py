@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Based on build360: https://github.com/kmx360/build360
+
 """Extracts the system files from a NAND image: output/filesystem"""
 
 import argparse

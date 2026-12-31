@@ -99,9 +99,10 @@ To rebuild your patches, run `python build.py` again.
 - [xenon-bltool](https://github.com/InvoxiPlayGames/xenon-bltool): Builds `ce_17559.bin` from the base CE and the update.
 - [xbox360_xebuild_patches](https://github.com/mitchellwaite/xbox360_xebuild_patches): The HV and kernel patches.
 - [FreeMyXe](https://github.com/FreeMyXe/FreeMyXe): The idea behind the patch that starts unsigned games without DashLaunch.
+- [build360](https://github.com/kmx360/build360): `filesystem.py` is based on it.
 - [ShadowBuilder](https://github.com/mitchellwaite/ShadowBuilder): Builds the shadowboot image from `ce_17559.bin` and the patches.
 - [ExShadowBoot](https://codeberg.org/hax360/ExShadowBoot): Runs the shadowboot image on the console for testing.
 
 ## License
 
-MIT, see `LICENSE`. The submodules are separate projects with their own licenses. ShadowBuilder and ExShadowBoot don't have one yet.
+MIT, see `LICENSE`, except for `filesystem.py`, which is under GPL 2.0, see `LICENSE-GPL-2.0`. The submodules are separate projects with their own licenses. ShadowBuilder and ExShadowBoot don't have one yet.
