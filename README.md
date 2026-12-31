@@ -45,12 +45,18 @@ These files belong to Microsoft, so they aren't included. The bootloaders must b
 
 ### 3. Copy the system files to the console
 
-Copy the system files of a retail 17559 console, for example extracted from a freeboot NAND image, to `HDD:\Filesystems\17559`.
+Extract the system files from a 16 MB NAND image of a console running the 17559 retail OS, with or without freeboot patches:
 
-> [!IMPORTANT]
-> If the update files end with 2 (like `aac.xexp2` or `xenonclatin.xttp2`), rename them to end with 1.
+```
+python filesystem.py path\to\nand.bin
+```
 
-DashLaunch is optional, unsigned games and homebrew start without it. To use it, you need two more files in that folder: `lhelper.xex`, and a `launch.xex` patched to work from the hard drive. The official `launch.xex` only works from the NAND.
+Then copy the files from `output\filesystem` to `HDD:\Filesystems\17559` on the console.
+
+DashLaunch is optional, unsigned games and homebrew start without it. To use it, you need two more files in `HDD:\Filesystems\17559`: `lhelper.xex`, and a `launch.xex` patched to work from the hard drive. The official `launch.xex` only works from the NAND.
+
+> [!WARNING]
+> If the NAND image has freeboot patches, `output\filesystem` contains the official `launch.xex`. Don't replace your patched one with it.
 
 ## Usage
 
